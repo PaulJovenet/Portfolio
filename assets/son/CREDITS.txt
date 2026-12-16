@@ -1,0 +1,10 @@
+Musique et sons du portfolio de Paul Jovenet
+
+Nappes : créées pour ce site (ciel, eau libre, Roblox, le fond, la planque), des notes tenues sans thème
+ni rythme, jouées avec les échantillons du VS Chamber Orchestra: Community Edition (Versilian Studios),
+domaine public (CC0 1.0). Le souffle qui suit le défilement est généré dans le navigateur.
+https://github.com/sgossner/VSCO-2-CE
+
+Ambiances (vent, mer, grotte, baleine, bulles) : enregistrements de la bibliothèque du projet
+Moodist (https://github.com/remvze/moodist), sous licence Pixabay Content License ou CC0,
+recoupés en boucles et mixés pour le site. Le son du plongeon est synthétisé (choc grave, souffle sourd), avec des bulles de Moodist ralenties.

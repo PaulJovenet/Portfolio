@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paul Jovenet</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Portfolio de Paul Jovenet, étudiant en Bachelor multimédia à l'ESIEE Paris : jeux vidéo, Roblox, moodboards, affiches et photographie. En recherche de stage de 4 mois à partir de mai 2027.">
+<meta name="description" content="Portfolio de Paul Jovenet, étudiant en Bachelor multimédia à l'ESIEE Paris : jeux vidéo, Roblox, moodboards, affiches, charte graphique, retouche photo, vectorisation et photographie. En recherche de stage de 4 mois à partir de mai 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
@@ -79,6 +79,13 @@ main { position: relative; z-index: 1; }
 .bascule i { font-style: normal; min-width: 2.6em; text-align: center; padding: 0.28rem 0.45rem; border-radius: 999px; background: var(--glace); color: var(--nuit); }
 .bascule[aria-pressed="false"] i { background: transparent; color: var(--argent); outline: 1px solid rgb(200 216 255 / 0.4); }
 .bascule:hover { border-color: var(--glace); }
+.bascule-son { display: inline-flex; }
+.bascule-son > span { font-size: 1.05em; line-height: 0; }
+.bascule-son.appel { animation: appel 1.6s ease-in-out 3; }
+@keyframes appel { 50% { border-color: var(--glace); box-shadow: 0 0 0 6px rgb(159 224 255 / 0.18); } }
+.bascule-son.attend i { outline-style: dashed; }
+@media (max-width: 520px) { .bascule-son .mot { display: none; } .barre nav { gap: 0.6rem; } .barre nav a { white-space: nowrap; } }
+@media (max-width: 380px) { .barre nav { gap: 0.45rem; } }
 @media (max-width: 520px) { .barre { gap: 0.6rem; } .barre nav { gap: 0.85rem; } .bascule { font-size: 0.6rem; gap: 0.3rem; padding: 0.32rem 0.35rem 0.32rem 0.55rem; } .bascule i { min-width: 2.3em; padding: 0.24rem 0.35rem; } }
 .identite { position: relative; }
 .nom {
@@ -149,18 +156,34 @@ main { position: relative; z-index: 1; }
   display: grid; place-items: center; font: 800 calc(var(--s) * 0.42)/1 var(--f-mono); color: rgb(255 255 255 / 0.42);
   opacity: 0; will-change: transform, opacity;
 }
-.roblox-carte {
-  position: relative; z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
-  gap: clamp(1.2rem, 3vw, 3rem); padding: clamp(1.2rem, 2.4vw, 2.2rem); width: min(52rem, 88vw);
+.roblox-carte {                                     /* les deux jeux l'un sous l'autre, chacun sur toute la largeur ; tailles liées à la hauteur d'écran pour que tout tienne */
+  position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.8rem, 2.2vh, 1.4rem); width: min(60rem, 90vw);
   opacity: 0; scale: 0.94; transition: opacity .6s ease, scale .8s cubic-bezier(.2,.8,.2,1);
 }
+.roblox-jeu { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2.4vw, 2.4rem); padding: clamp(0.9rem, 2.6vh, 1.6rem) clamp(1.1rem, 2vw, 1.8rem); }
+.roblox-jeu--video { grid-template-columns: auto minmax(0, 1fr); padding: clamp(0.7rem, 1.6vh, 1rem) clamp(1.1rem, 2vw, 1.8rem) clamp(0.7rem, 1.6vh, 1rem) clamp(0.7rem, 1.6vh, 1rem); }
+.roblox-jeu--video .jeu-video { width: min(30vw, calc(29vh * 16 / 9)); }
+.roblox-jeu .compteur { font-size: clamp(2rem, min(calc((100cqi - 86px - 1.6rem) * 0.19), 8vh), 4.6rem); }
+.roblox-jeu--video .compteur { font-size: clamp(2rem, min(calc((100cqi - 1.6rem) * 0.16), 7vh), 3.6rem); }
+.roblox-jeu--video .roblox-texte > p:last-child { font-size: 0.95rem; }
+.lien-jeu { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 2px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .3s ease, color .2s; }
+.lien-jeu:hover, .lien-jeu:focus-visible { background-size: 100% 2px; color: var(--glace); }
+.lien-jeu .fleche { display: inline-block; font-size: 0.55em; vertical-align: 0.6em; margin-left: 0.25em; transition: translate .25s ease; }
+.lien-jeu:hover .fleche { translate: 0.12em -0.12em; }
+.jeu-titre { display: grid; gap: 1.1rem; justify-items: start; align-content: start; min-width: 0; }
+.lien-dossier { justify-self: start; white-space: nowrap; display: inline-flex; align-items: center; gap: 0.45em; margin-top: 0.2rem; padding: 0.5rem 0.9rem; border-radius: 999px;
+  font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--glace);
+  border: 1px solid rgb(200 216 255 / 0.35); background: rgb(200 216 255 / 0.06); transition: background .2s, border-color .2s, color .2s; }
+.lien-dossier:hover, .lien-dossier:focus-visible { background: var(--glace); color: var(--nuit); border-color: var(--glace); }
 .roblox-carte.visible { opacity: 1; scale: 1; transition-delay: 1.3s; }
 html:not(.gl) .roblox-carte { opacity: 1; scale: 1; }
 .capture { background: #191B1D; border-radius: 8px; padding: 8px; box-shadow: 0 30px 60px -25px rgb(2 3 12 / 0.9), 0 0 0 1px rgb(200 216 255 / 0.12); }
-.capture img { border-radius: 4px; image-rendering: auto; }
-.capture--jeu { rotate: -4deg; width: clamp(140px, 15vw, 211px); }
+.capture img { border-radius: 4px; image-rendering: auto; width: 100%; height: auto; }
+.capture--jeu { rotate: -4deg; width: clamp(100px, min(10.5vw, 19vh), 190px); }
+.capture--jeu a { display: block; }
 .capture--visites { rotate: 6deg; width: 86px; flex: none; }
-.roblox-texte h2 { font-family: var(--f-large); font-weight: 900; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.8rem); line-height: 0.95; margin-top: 0.5rem; }
+.roblox-texte h2 { font-family: var(--f-large); font-weight: 900; text-transform: uppercase; font-size: clamp(1.4rem, 2.3vw, 2.4rem); line-height: 0.95; margin-top: 0.5rem; }
 .roblox-texte { min-width: 0; width: 100%; container-type: inline-size; }
 .roblox-texte .etiquette { color: var(--glace); }
 .compteur-ligne { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.6rem); min-width: 0; }
@@ -272,9 +295,20 @@ footer a { text-underline-offset: 0.25em; }
   .role { position: static; height: auto; text-align: left; padding: 0.9rem 0 0; }
   .barre .etiquette-portfolio { display: none; }
   .barre { justify-content: space-between; }
-  .roblox-carte { grid-template-columns: 1fr; justify-items: start; gap: 1.4rem; }
+  .roblox { height: auto; }
+  .roblox-scene { position: relative; height: auto; min-height: 100svh; padding: 13vh 0 16vh; }
+  .roblox-carte { grid-template-columns: 1fr; gap: 1rem; }
+  .roblox-jeu { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .roblox-jeu--video { grid-template-columns: 1fr; padding: 0.7rem 0.7rem 1.1rem; }
+  .roblox-jeu--video .jeu-video { width: 100%; }
+  .roblox-jeu--video .roblox-texte { padding: 0 0.4rem; }
   .capture--jeu { width: 120px; }
   .capture--visites { width: 70px; }
+}
+@media (max-width: 520px) {
+  .capture--jeu { width: 92px; }
+  .capture--visites { width: 58px; padding: 5px; }
+  .roblox-jeu .compteur-ligne { flex-wrap: wrap; gap: 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .indice span { animation: none; }
@@ -347,7 +381,7 @@ body.dans-planque .fiche { z-index: 9; }
 }
 @media (pointer: fine) {
   html, body, main { cursor: var(--c-fleche); }
-  a, button, summary, label, [role="button"], .bascule, .son, .raie-choix button, .planque button { cursor: var(--c-main); }
+  a, button, summary, label, [role="button"], .bascule, .son, .lien-dossier, .raie-choix button, .planque button { cursor: var(--c-main); }
   body.sur-poisson, body.sur-poisson main { cursor: var(--c-main); }
   .caisse, body.sur-caisse, body.sur-caisse main { cursor: var(--c-saisir); }
   .caisse.tenue, body.tient-caisse, body.tient-caisse main { cursor: var(--c-tenir); }
@@ -449,6 +483,7 @@ body.dans-planque .fiche { z-index: 9; }
   <div class="barre barre-fixe">
     <div class="barre-gauche">
       <span class="etiquette etiquette-portfolio">Portfolio</span>
+      <button class="bascule bascule-son" id="son-site" type="button" aria-pressed="false" title="Activer le son (nappes et ambiances)"><span aria-hidden="true">♪</span><span class="mot">Son</span> <i>off</i></button>
       
     </div>
     <nav class="etiquette" aria-label="Sections">
@@ -473,7 +508,7 @@ body.dans-planque .fiche { z-index: 9; }
         <p class="etiquette">00 · À propos</p>
         <h2 id="titre-apropos">Salut, moi c'est Paul.</h2>
         <p>Je suis en 3<sup>e</sup> année de Bachelor multimédia à l'ESIEE Paris. Je fais des jeux vidéo depuis 2023 : Unity d'abord, puis Unreal Engine et Roblox. À côté, je monte des vidéos, je fais du graphisme et de la photo.</p>
-        <p>Ce que j'aime, c'est construire des mondes qu'on a envie d'explorer. Ce portfolio en est un. Plongez vers les abysses!</p>
+        <p>Ce que j'aime, c'est construire des mondes qu'on a envie d'explorer. Ce portfolio en est un. Plongez vers les abysses&#8239;!</p>
       </div>
       <div class="verre nuage-carte nc-2">
         <p class="etiquette">Formation</p>
@@ -508,7 +543,10 @@ body.dans-planque .fiche { z-index: 9; }
       </div>
       <div class="jeu-texte">
         <p class="etiquette">01 · 2023 · Mon premier jeu</p>
-        <h2 id="titre-jeu-1">Abandoned Factory</h2>
+        <div class="jeu-titre">
+          <h2 id="titre-jeu-1"><a class="lien-jeu" href="https://drive.google.com/drive/folders/1Y8ewU7-Qqav6aH-03hZ7IC_PYBkMM5bA?usp=drive_link" target="_blank" rel="noopener">Abandoned Factory<span class="fleche" aria-hidden="true">↗</span><span class="visually-hidden"> (ouvre le dossier du jeu sur Google Drive)</span></a></h2>
+          <a class="lien-dossier" href="https://drive.google.com/drive/folders/1Y8ewU7-Qqav6aH-03hZ7IC_PYBkMM5bA?usp=drive_link" target="_blank" rel="noopener">Voir sur Google Drive <span aria-hidden="true">↗</span><span class="visually-hidden"> (dossier du jeu)</span></a>
+        </div>
         <div class="corps">
           <p>Un jeu de tir à la première personne dans l'usine désaffectée de Mech's inc. L'objectif tient en une ligne : éliminer tous les ennemis, les plus coriaces comme ceux qui se cachent.</p>
           <p>Je l'ai créé lors d'un atelier jeu vidéo à GOBELINS Paris, de la conception à la programmation du gameplay, en passant par les assets graphiques.</p>
@@ -526,7 +564,10 @@ body.dans-planque .fiche { z-index: 9; }
       </div>
       <div class="jeu-texte">
         <p class="etiquette">02 · 2024 · Deuxième jeu</p>
-        <h2 id="titre-jeu-2">Épopée des Pierres</h2>
+        <div class="jeu-titre">
+          <h2 id="titre-jeu-2"><a class="lien-jeu" href="https://drive.google.com/drive/folders/1I6FMLebCxgrv7hLgJ_dKRkMChmgkJIsM?usp=drive_link" target="_blank" rel="noopener">Épopée des Pierres<span class="fleche" aria-hidden="true">↗</span><span class="visually-hidden"> (ouvre le dossier du jeu sur Google Drive)</span></a></h2>
+          <a class="lien-dossier" href="https://drive.google.com/drive/folders/1I6FMLebCxgrv7hLgJ_dKRkMChmgkJIsM?usp=drive_link" target="_blank" rel="noopener">Voir sur Google Drive <span aria-hidden="true">↗</span><span class="visually-hidden"> (dossier du jeu)</span></a>
+        </div>
         <div class="corps">
           <p>Un jeu d'exploration où l'on incarne une petite pierre. On parcourt la forêt, on parle aux autres pierres et on collecte de quoi comprendre les secrets de ce monde. Tout commence quand Trangle demande de l'aide : son ami Row a été enlevé par une libellule.</p>
           <p>Les personnages sont numérisés par photogrammétrie, puis animés dans Blender. Le gameplay est codé en Blueprint.</p>
@@ -539,19 +580,35 @@ body.dans-planque .fiche { z-index: 9; }
   <section class="roblox" id="roblox" aria-labelledby="titre-roblox">
     <div class="roblox-scene">
       <div class="blocs" id="blocs" aria-hidden="true"></div>
-      <div class="roblox-carte verre" id="roblox-carte">
-        <figure class="capture capture--jeu">
-          <img src="assets/roblox-elastic-link.png" width="211" height="273" alt="Vignette Roblox du jeu : deux personnages reliés par un élastique au-dessus du vide, titre « [UPD] Elastic Link [2 Player Obby] ».">
-        </figure>
-        <div class="roblox-texte">
-          <p class="etiquette">03 · Roblox · Obby à deux joueurs</p>
-          <h2 id="titre-roblox">Elastic Link</h2>
-          <div class="compteur-ligne">
-            <p class="compteur">15.4K+<small>visites</small></p>
-            <figure class="capture capture--visites"><img src="assets/roblox-visites.png" width="78" height="79" alt="Capture de la page Roblox : Visits 15.4K+."></figure>
+      <div class="roblox-carte" id="roblox-carte">
+        <article class="roblox-jeu verre">
+          <figure class="capture capture--jeu">
+            <a href="https://www.roblox.com/games/128033059122404/Elastic-Link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/roblox-elastic-link.png" width="211" height="273" alt=""></a>
+          </figure>
+          <div class="roblox-texte">
+            <p class="etiquette">03 · Roblox · Obby à deux joueurs</p>
+            <h2 id="titre-roblox"><a class="lien-jeu" href="https://www.roblox.com/games/128033059122404/Elastic-Link" target="_blank" rel="noopener">Elastic Link<span class="fleche" aria-hidden="true">↗</span><span class="visually-hidden"> (ouvre la page du jeu sur Roblox)</span></a></h2>
+            <div class="compteur-ligne">
+              <p class="compteur">15.4K+<small>visites</small></p>
+              <figure class="capture capture--visites"><img src="assets/roblox-visites.png" width="78" height="79" alt="Capture de la page Roblox : Visits 15.4K+."></figure>
+            </div>
+            <p>Un parcours d'obstacles à finir à deux, attachés l'un à l'autre par un élastique.</p>
           </div>
-          <p>Un parcours d'obstacles à finir à deux, attachés l'un à l'autre par un élastique.</p>
-        </div>
+        </article>
+        <article class="roblox-jeu roblox-jeu--video verre" aria-labelledby="titre-roblox-2">
+          <div class="jeu-video">
+            <video src="assets/match-and-crush.mp4" poster="assets/match-and-crush.jpg" muted loop playsinline preload="none" aria-label="Bande-annonce du jeu Match and Crush your friends"></video>
+            <button class="son" type="button" aria-pressed="false">Activer le son</button>
+          </div>
+          <div class="roblox-texte">
+            <p class="etiquette">Roblox · Puzzle · Jusqu'à 6 joueurs</p>
+            <h2 id="titre-roblox-2"><a class="lien-jeu" href="https://www.roblox.com/games/75416409227813/Match-and-Crush-your-friends" target="_blank" rel="noopener">Match and Crush<span class="fleche" aria-hidden="true">↗</span><span class="visually-hidden"> (ouvre la page du jeu sur Roblox)</span></a></h2>
+            <div class="compteur-ligne">
+              <p class="compteur">1.1K+<small>visites</small></p>
+            </div>
+            <p>Aligne des blocs pour ne pas te faire écraser par ta presse, et écrase les autres. Avec des amis ou des bots, et 12 pouvoirs pour semer le chaos.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -588,5 +645,6 @@ body.dans-planque .fiche { z-index: 9; }
 
 <script src="content.js"></script>
 <script src="main.js"></script>
+<script src="son.js"></script>
 </body>
 </html>
