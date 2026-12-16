@@ -264,6 +264,28 @@ html:not(.gl) .mm-scene { background: linear-gradient(to bottom, rgb(2 6 30 / 0)
 .fiche.ouverte { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .22s ease, translate .3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
 .fiche-media { border-radius: 10px; overflow: hidden; background: var(--noir); }
 .fiche-media img, .fiche-media video { width: 100%; max-height: 40vh; object-fit: contain; }
+/* la visionneuse : une photo ou un projet en grand, par-dessus tout */
+.grand { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: clamp(3.4rem, 7vh, 4.6rem) clamp(0.8rem, 3vw, 2.4rem) clamp(1rem, 3vh, 2rem);
+  background: rgb(2 6 22 / 0.86); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+  opacity: 0; transition: opacity .25s ease; overscroll-behavior: contain; cursor: zoom-out; }
+.grand.ouverte { opacity: 1; }
+.grand[hidden] { display: none; }
+.grand-fig { margin: 0; display: grid; justify-items: center; gap: 1rem; max-width: 100%; max-height: 100%; cursor: default;
+  scale: 0.96; transition: scale .35s cubic-bezier(.2,.8,.2,1); }
+.grand.ouverte .grand-fig { scale: 1; }
+.grand-media img, .grand-media video { display: block; max-width: min(94vw, 1400px); max-height: calc(100vh - 15rem); max-height: calc(100svh - 15rem); width: auto; height: auto;
+  border-radius: 12px; box-shadow: 0 30px 80px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(200 216 255 / 0.18); background: var(--noir); }
+.grand-legende { max-width: min(62ch, 92vw); text-align: center; }
+.grand-legende .etiquette { color: var(--glace); }
+.grand-legende h3 { font-family: var(--f-large); font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.6rem); line-height: 1.1; margin: 0.25rem 0 0.4rem; }
+.grand-legende p:last-child { margin: 0; font-size: 0.95rem; line-height: 1.5; opacity: 0.9; }
+.grand-fermer { position: absolute; top: clamp(0.8rem, 2.4vh, 1.4rem); right: clamp(0.8rem, 2.4vw, 1.6rem); display: inline-flex; align-items: center; gap: 0.5em;
+  padding: 0.55rem 1rem; border-radius: 999px; font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--glace);
+  border: 1px solid rgb(200 216 255 / 0.35); background: rgb(200 216 255 / 0.08); cursor: pointer; transition: background .2s, color .2s; }
+.grand-fermer span { font-size: 1.4em; line-height: 0; }
+.grand-fermer:hover, .grand-fermer:focus-visible { background: var(--glace); color: var(--nuit); }
+@media (max-width: 640px) { .grand-media img, .grand-media video { max-height: calc(100svh - 17rem); } .grand-legende p:last-child { font-size: 0.88rem; } }
+@media (prefers-reduced-motion: reduce) { .grand, .grand-fig { transition: none; } }
 .fiche .etiquette { color: var(--glace); margin: 0.9rem 0.45rem 0; }
 .fiche h3 { font-family: var(--f-large); font-weight: 800; font-size: 1.25rem; line-height: 1.1; margin: 0.3rem 0.45rem 0.45rem; }
 .fiche p.fiche-texte { margin: 0 0.45rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.92; }
@@ -348,8 +370,9 @@ body.murene-curseur, body.murene-curseur * { cursor: none !important; }
 main > section, main > .ciel { transition: opacity .35s ease; }
 .murene-cine main > section, .murene-cine main > .ciel { opacity: 0; pointer-events: none; }
 .murene-cine #raie { visibility: hidden; }
-.planque { position: fixed; left: 50%; top: 72vh; z-index: 8; width: min(30rem, 88vw); translate: -50% 0.6rem; text-align: center; opacity: 0; pointer-events: none; transition: opacity .6s ease, translate .6s ease; }
-.planque.visible { opacity: 1; translate: -50% 0; pointer-events: auto; }
+.planque { position: fixed; left: 50%; top: 72vh; z-index: 8; width: min(30rem, 88vw); translate: -50% 0.6rem; text-align: center; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .6s ease, translate .6s ease, visibility 0s linear .6s; }
+.planque.visible { opacity: 1; translate: -50% 0; pointer-events: auto; visibility: visible; transition: opacity .6s ease, translate .6s ease, visibility 0s; }
+.planque:not(.visible) .cadre { pointer-events: none; }   /* hors de la planque, ses photos (invisibles) ne se touchent plus */
 .planque .etiquette { color: #ffcf8a; }
 .planque h2 { font-family: var(--f-large); font-weight: 900; text-transform: uppercase; font-size: clamp(1.2rem, 2.3vw, 1.9rem); line-height: 1; margin: 0.4rem 0 0.45rem; }
 .planque-texte { font-size: 0.92rem; opacity: 0.82; }
@@ -509,7 +532,7 @@ body.dans-planque .fiche { z-index: 9; }
         <p class="etiquette">00 · À propos</p>
         <h2 id="titre-apropos">Salut, moi c'est Paul.</h2>
         <p>Je suis en 3<sup>e</sup> année de Bachelor multimédia à l'ESIEE Paris. Je fais des jeux vidéo depuis 2023 : Unity d'abord, puis Unreal Engine et Roblox. À côté, je monte des vidéos, je fais du graphisme et de la photo.</p>
-        <p>Ce que j'aime, c'est construire des mondes qu'on a envie d'explorer. Ce portfolio en est un. Plongez vers les abysses&#8239;!</p>
+        <p>Ce que j'aime, c'est construire des mondes que l'on a envie d'explorer. Ce portfolio en est un. Plongez vers les abysses&#8239;!</p>
       </div>
       <div class="verre nuage-carte nc-2">
         <p class="etiquette">Formation</p>
@@ -624,7 +647,7 @@ body.dans-planque .fiche { z-index: 9; }
     <div class="multimedia-titre">
       <p class="etiquette">04 · Le fond</p>
       <h2 id="titre-multimedia">Multimédia</h2>
-      <p><span class="conseil-souris">Survole une caisse pour ouvrir le projet.</span><span class="conseil-tactile">Touche une caisse pour ouvrir le projet.</span></p>
+      <p><span class="conseil-souris">Survole une caisse pour voir le projet, clique pour l'agrandir.</span><span class="conseil-tactile">Touche une caisse pour voir le projet en grand.</span></p>
       <p class="tourne etiquette" aria-hidden="true"><span>←</span> On fait le tour</p>
     </div>
         </div>
@@ -636,6 +659,18 @@ body.dans-planque .fiche { z-index: 9; }
     <p><a href="#haut">Remonter à la surface</a></p>
   </footer>
 </main>
+
+<div class="grand" id="grand" role="dialog" aria-modal="true" aria-labelledby="grand-titre" hidden>
+  <button class="grand-fermer" id="grand-fermer" type="button">Fermer <span aria-hidden="true">×</span></button>
+  <figure class="grand-fig">
+    <div class="grand-media" id="grand-media"></div>
+    <figcaption class="grand-legende">
+      <p class="etiquette" id="grand-type"></p>
+      <h3 id="grand-titre"></h3>
+      <p id="grand-texte"></p>
+    </figcaption>
+  </figure>
+</div>
 
 <aside class="fiche" id="fiche" aria-live="polite">
   <div class="fiche-media" id="fiche-media"></div>
