@@ -1,0 +1,28 @@
+Portfolio Paul Jovenet - mise à jour du 21 décembre 2026
+
+Nouveautés :
+- Trailer de Duo dans la section multimédia.
+- Nuages arrondis (déformation à 50 %), sans trous ni carrés blancs.
+- Chargement : les effets 3D sont préparés pendant l'écran de chargement
+  (« Préparation des effets 3D 1/3, 2/3, 3/3 »), une seule fois chacun,
+  et le code des effets a été allégé (décor, pièce 3D, composition).
+  Plus de lag à la plongée du dauphin ni aux fonds.
+- Qualité d'affichage qui s'adapte en une demi-seconde.
+- Flèche « On fait le tour → » dans le bon sens.
+
+Fichiers modifiés ou ajoutés depuis ta version précédente sur GitHub :
+  - index.html
+  - main.js
+  - content.js
+  - assets/projet-duo-trailer.mp4
+  - assets/projet-duo-trailer.jpg
+  - assets/mini/projet-duo-trailer.jpg
+
+IMPORTANT : trois grosses vidéos ne sont pas dans ce zip, car elles
+n'ont pas changé. Garde celles déjà en ligne / de ta version précédente :
+  - assets/abandoned-factory.mp4
+  - assets/epopee-des-pierres.mp4
+  - assets/match-and-crush.mp4
+
+Pour GitHub : envoie tout le contenu de ce dossier dans ton dépôt
+PaulJovenet/Portfolio (les trois vidéos ci-dessus restent en place).
