@@ -80,6 +80,7 @@ main { position: relative; z-index: 1; }
 .bascule[aria-pressed="false"] i { background: transparent; color: var(--argent); outline: 1px solid rgb(200 216 255 / 0.4); }
 .bascule:hover { border-color: var(--glace); }
 .bascule-son { display: inline-flex; }
+.indice { text-shadow: 0 0 6px rgb(8 20 90 / 0.9), 0 1px 2px rgb(8 20 90 / 0.9); }
 .bascule-son > span { font-size: 1.05em; line-height: 0; }
 .bascule-son.appel { animation: appel 1.6s ease-in-out 3; }
 @keyframes appel { 50% { border-color: var(--glace); box-shadow: 0 0 0 6px rgb(159 224 255 / 0.18); } }
@@ -147,7 +148,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- Roblox : une raie passe, quelques blocs en pixels se posent autour de la carte, puis remontent ---------- */
-.roblox { position: relative; height: 230vh; }
+.roblox { position: relative; height: 160vh; }
 .roblox-scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; display: grid; place-items: center; }
 .blocs { position: absolute; inset: 0; pointer-events: none; }
 .bloc {
@@ -178,6 +179,7 @@ main { position: relative; z-index: 1; }
   border: 1px solid rgb(200 216 255 / 0.35); background: rgb(200 216 255 / 0.06); transition: background .2s, border-color .2s, color .2s; }
 .lien-dossier:hover, .lien-dossier:focus-visible { background: var(--glace); color: var(--nuit); border-color: var(--glace); }
 .roblox-carte.visible { opacity: 1; scale: 1; transition-delay: 1.3s; }
+.roblox-carte.masque { opacity: 1; scale: 1; transition: none; }
 html:not(.gl) .roblox-carte { opacity: 1; scale: 1; }
 .capture { background: #191B1D; border-radius: 8px; padding: 8px; box-shadow: 0 30px 60px -25px rgb(2 3 12 / 0.9), 0 0 0 1px rgb(200 216 255 / 0.12); }
 .capture img { border-radius: 4px; image-rendering: auto; width: 100%; height: auto; }
@@ -472,7 +474,7 @@ body.dans-planque .fiche { z-index: 9; }
   .charge-pc { transition-duration: .01s; }
 }
 /* le nom et le métier restent lisibles devant les nuages */
-.nom-prenom, .role, .indice { text-shadow: 0 1px 2px rgb(4 10 38 / 0.45), 0 1px 14px rgb(4 10 38 / 0.65); }
+.nom-prenom, .role, .indice, .gl .barre a { text-shadow: 0 0 2px rgb(4 16 60 / 0.9), 0 1px 3px rgb(4 16 60 / 0.85), 0 0 12px rgb(4 16 60 / 0.8), 0 0 22px rgb(4 16 60 / 0.6); }
 @media (max-width: 820px) {
   .hero { padding-bottom: clamp(7.6rem, 15vh, 8.6rem); }
   .indice { bottom: clamp(4.9rem, 9.5vh, 5.6rem); }
@@ -509,7 +511,6 @@ body.dans-planque .fiche { z-index: 9; }
     <div class="barre-gauche">
       <span class="etiquette etiquette-portfolio">Portfolio</span>
       <button class="bascule bascule-son" id="son-site" type="button" aria-pressed="false" title="Activer le son (nappes et ambiances)"><span aria-hidden="true">♪</span><span class="mot">Son</span> <i>off</i></button>
-      
     </div>
     <nav class="etiquette" aria-label="Sections">
       <a href="#apropos">À propos</a>
@@ -681,6 +682,7 @@ body.dans-planque .fiche { z-index: 9; }
 </aside>
 
 <script src="content.js"></script>
+<script src="nuages.js"></script>
 <script src="main.js"></script>
 <script src="son.js"></script>
 </body>
