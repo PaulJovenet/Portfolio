@@ -489,10 +489,11 @@ body.dans-planque .fiche { z-index: 9; }
 @keyframes charge-flotte { from { rotate: -4deg; translate: 0 -5px; } to { rotate: 4deg; translate: 0 7px; } }
 .charge-etat { font-family: var(--f-large); font-weight: 800; text-transform: uppercase; font-size: clamp(1.05rem, 2.3vw, 1.65rem); line-height: 1.1; text-wrap: balance;
   letter-spacing: 0.02em; color: #fff; text-shadow: 0 2px 0 #0B1650, 0 0 22px rgb(11 22 80 / 0.7); }
-.charge-bas { position: absolute; left: 0; right: 0; width: fit-content; max-width: calc(100% - 2 * var(--marge)); margin-inline: auto; padding: .55rem .95rem; background: rgb(8 24 92 / .8); bottom: clamp(1.4rem, 5vh, 2.6rem); display: flex; justify-content: center; flex-wrap: wrap;
-  gap: 0.4rem 1.1rem; color: var(--argent); text-shadow: 0 1px 8px rgb(2 4 20 / 0.8); transition: opacity .4s; }
-.charge-barre { white-space: pre; color: var(--glace); }
-.sortie .charge-bas { opacity: 0; }
+/* la barre : un nuage en pointillés qui se gonfle de gauche à droite (src/charge_nuage.js) ; quand la caméra plonge, il passe près de nous */
+.charge-bas { position: absolute; left: 0; right: 0; bottom: clamp(1.2rem, 5vh, 2.6rem); margin: 0; display: grid; justify-content: center; transform-origin: 50% 0; transition: opacity .35s, translate .5s ease-in, scale .5s ease-in; }
+.charge-bas .charge-nuage { position: static; image-rendering: auto; }
+.charge-barre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+.sortie .charge-bas { opacity: 0; translate: 0 5vh; scale: 1.45; }
 @media (prefers-reduced-motion: reduce) {
   .chargement.sortie { opacity: 0; transition: opacity .4s; }
   .charge-pc { transition-duration: .01s; }
@@ -540,7 +541,7 @@ body.dans-planque .fiche { z-index: 9; }
     <svg class="pc" viewBox="0 0 26 25" width="130" height="125" shape-rendering="crispEdges" aria-hidden="true"><path fill="#020414" d="M2 0h22v1h-22zM1 1h1v1h-1zM24 1h1v1h-1zM1 2h1v1h-1zM4 2h18v1h-18zM24 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM1 4h1v1h-1zM4 4h1v1h-1zM21 4h1v1h-1zM24 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM21 6h1v1h-1zM24 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM1 10h1v1h-1zM4 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM1 11h1v1h-1zM4 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM1 12h1v1h-1zM4 12h18v1h-18zM24 12h1v1h-1zM1 13h1v1h-1zM24 13h1v1h-1zM1 14h1v1h-1zM24 14h1v1h-1zM2 15h22v1h-22zM10 16h1v1h-1zM15 16h1v1h-1zM10 17h1v1h-1zM15 17h1v1h-1zM6 18h1v1h-1zM19 18h1v1h-1zM6 19h14v1h-14zM0 21h20v1h-20zM21 21h4v1h-4zM0 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM0 24h20v1h-20zM21 24h4v1h-4z"/><path fill="#f2f9ff" d="M2 1h22v1h-22zM2 2h2v1h-2zM22 2h2v1h-2zM2 3h2v1h-2zM22 3h2v1h-2zM2 4h2v1h-2zM22 4h2v1h-2zM2 5h2v1h-2zM22 5h2v1h-2zM2 6h2v1h-2zM22 6h2v1h-2zM2 7h2v1h-2zM22 7h2v1h-2zM2 8h2v1h-2zM22 8h2v1h-2zM2 9h2v1h-2zM22 9h2v1h-2zM2 10h2v1h-2zM22 10h2v1h-2zM2 11h2v1h-2zM22 11h2v1h-2zM2 12h2v1h-2zM22 12h2v1h-2zM2 13h19v1h-19zM22 13h2v1h-2zM11 16h2v1h-2zM11 17h2v1h-2zM7 18h11v1h-11zM1 22h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM22 22h2v1h-2zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM22 23h1v1h-1z"/><path fill="#9FE0FF" d="M5 3h2v1h-2zM5 4h1v1h-1zM5 9h1v1h-1zM10 9h2v1h-2zM17 9h2v1h-2zM21 13h1v1h-1z"/><path fill="#2A48E6" d="M7 3h14v1h-14zM6 4h15v1h-15zM5 5h7v1h-7zM14 5h7v1h-7zM5 6h5v1h-5zM16 6h5v1h-5zM5 7h16v1h-16zM5 8h16v1h-16z"/><path fill="#ffffff" d="M12 5h2v1h-2zM10 6h6v1h-6z"/><path fill="#0B1650" d="M6 9h4v1h-4zM12 9h5v1h-5zM19 9h2v1h-2zM5 10h16v1h-16zM5 11h16v1h-16z"/><path fill="#93dcf7" d="M2 14h22v1h-22zM13 16h2v1h-2zM13 17h2v1h-2zM18 18h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM23 23h1v1h-1z"/></svg>
     <p class="charge-etat">Chargement du portfolio</p>
   </div>
-  <p class="charge-bas etiquette" aria-hidden="true"><span>Traversée du grand nuage</span><span class="charge-barre">[#...............] 6 %</span></p>
+  <p class="charge-bas" aria-hidden="true"><canvas class="charge-nuage"></canvas><span class="charge-barre">6 %</span></p>
 </div>
 <script>(()=>{"use strict";
 const boite=document.getElementById("chargement");if(!boite)return;
@@ -573,7 +574,7 @@ const C=(r,v,b,a=255)=>(a<<24|b<<16|v<<8|r)>>>0,tons=[[62,109,174],[97,144,201],
  teinte=new Uint32Array(6*16),trait=new Uint32Array(16);
 for(let k=0;k<16;k++){const q=li(1.5,17,k)*.97,m=c=>C(...c.map((v,i)=>v+(loin[i]-v)*q|0));tons.forEach((c,i)=>teinte[i*16+k]=m(c));trait[k]=m([214,230,250])}
 const signes=[[0,0,0,0,1,0,0,0,0],[0,0,0,0,1,0,0,1,0],[0,0,0,1,1,1,0,0,0],[0,1,0,1,1,1,0,1,0],[1,0,1,0,1,0,1,0,1]];
-let toile,ctx,W=0,H=0,S=3,img,px,fond,pas,etape=0,t0=0,tg=0,tr=0,to=0,q=0,q0=0,av=0,muet=0,z=.9,vz=2.7,vp=1.7,but=null,rouli=0,cap=0,vcap=0;
+let toile,ctx,W=0,H=0,S=3,img,px,fond,pas,etape=0,t0=0,tg=0,tr=0,to=0,q=0,q0=0,av=0,muet=0,z=.9,vz=2.7,vp=1.7,but=null,rouli=0,cap=0,vcap=0,bs=9,b0=0,ts=0,dit=()=>{};
 const vent=[];for(let k=0;k<44;k++)vent.push([ha()*2-1,ha()*2-1,ha()*3,.6+ha()]);
 const E=2.9,K=N/6;
 function taille(w,h){const c=w<700?6:w<1700?9:12;W=Math.ceil(w/c);H=Math.ceil(h/c);toile.width=W*S;toile.height=H*S;img=ctx.createImageData(W*S,H*S);px=new Uint32Array(img.data.buffer);pas=2/Math.max(W,H);
@@ -585,9 +586,10 @@ let peint=null;const LP=270,HP=324,D=[[110,17,99,78],[163,97,97,56],[90,150,106,
  dessous=[[1,-26,2],[2,48,9],[0,128,0],[3,206,6],[1,262,3]],
  croises=[[4,.06,1.7,1.6],[6,.7,1.9,2.1],[7,.9,1.75,2.2],[3,.74,2.35,1.7],[5,.3,2.55,1.8],[4,.88,3,1.85],[6,.12,3.1,1.9]];
 function peinture(i){const c=self.OffscreenCanvas?new OffscreenCanvas(LP,HP):Object.assign(document.createElement("canvas"),{width:LP,height:HP}),g=c.getContext("2d");g.drawImage(i,0,0,LP,HP);peint=new Uint32Array(g.getImageData(0,0,LP,HP).data.buffer)}
-function cote(s,dt){const reste=etape>3?1-bo((av-to)/DUREE):1,L=W*S,r=etape>2?av-tr:0,rot=etape>3?1:li(0,.95*TOURNE,r),plat=etape>3?li(0,.35,av-to):0;
+function cote(s,dt){const reste=etape>3?1-bo(ts/DUREE):1,L=W*S,r=etape>2?av-tr:0,rot=etape>3?1:li(0,.95*TOURNE,r),plat=etape>3?li(0,.35,ts):0;
  q=etape>3?q0+PRES*HAUT*(1-reste**3):q+VITE*dt;
- const bas=(etape>3?1.4-(q-q0):etape>2?1.4+VITE*Math.max(0,TOURNE-r):9)*H,brume=bas-(peint?13:0),ech=bo(115/W,.7,1.5),doux=li(ZOOM-.06,ZOOM+.08,s),
+ if(etape===3){bs=Math.max(1.15,bs-VITE*dt);r>TOURNE-.02&&dit("droit")}
+ const bas=(etape>3?b0-(q-q0):etape>2?bs:9)*H,brume=bas-(peint?13:0),ech=bo(115/W,.7,1.5),doux=li(ZOOM-.06,ZOOM+.08,s),
   ca=Math.cos(rot*Math.PI/2),sa=Math.sin(rot*Math.PI/2),tour=rouli*(1-rot),cr=Math.cos(tour),sr=Math.sin(tour),tr1=Math.max(1,Math.round(.7/pas*ech*Math.PI/128))*128/Math.PI,fo=F2+(tr1*pas/ech-F2)*rot,
  plein=(p,c)=>{px[p]=px[p+1]=px[p+2]=px[p+L]=px[p+L+1]=px[p+L+2]=px[p+2*L]=px[p+2*L+1]=px[p+2*L+2]=c},
   signe=(p,n)=>{const G=signes[bo(n,0,4)];for(let i=0;i<9;i++)G[i]&&(px[p+(i/3|0)*L+i%3]=trait[0])},
@@ -612,10 +614,11 @@ function file(dt,nb,vit,long,ca,sa,cr,sr,f,ton){const L=W*S;
   if(!a||!b||r[2]>2.2)continue;const l=Math.min(160,Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))|0);
   for(let i=0;i<=l;i++){const X=a[0]+(b[0]-a[0])*i/(l||1)|0,Y=a[1]+(b[1]-a[1])*i/(l||1)|0;X>=0&&Y>=0&&X<L&&Y<H*S&&(px[Y*L+X]=ton)}}}
 function image(t){const dt=av?Math.min(.05,t-av):0;av=t;t0||(t0=t);
- const go=etape>1,s=go?t-tg:-1;if(s>ZOOM)return cote(s,dt);
+ const go=etape>1,s=go?t-tg:-1;if(s>ZOOM){dit("blanc");return cote(s,dt)}
  let A=9;
  if(go){A=but.a*Math.exp(-(but.u*s+but.v*s**2));z=but.z-but.a+A}
- else vz+=((etape?vp:2.7)-vz)*(1-Math.exp(-6*dt)),z-=dt*vz;
+ else{
+  const a=but?z+but.k*E-CREUX:9;vz+=((etape?vp*(a<.6?0:.05+.95*li(1.1,2.2,a)):2.7)-vz)*(1-Math.exp(-6*dt));z-=dt*vz}
  if(but)cap=Math.min(1,cap+dt*(vcap+=((go?(1-cap)/Math.max(.05,.96*ZOOM-s):1/(AVANT+.96*ZOOM))-vcap)*(go?1-Math.exp(-5*dt):1)));
  const vise=cap*cap*cap*(cap*(6*cap-15)+10),zo=go?li(0,ZOOM,s):0,f=.8+(F2-.8)*zo,pen=(.15+.05*Math.sin(.9*t))*(1-vise),ca=Math.cos(pen),sa=Math.sin(pen),
   tour=rouli=.07*Math.sin(.63*t)*(1-vise),blanc=li(.6*ZOOM,.95*ZOOM,s),uni=1-li(.94*ZOOM,ZOOM+.02,s),cr=Math.cos(tour),sr=Math.sin(tour),
@@ -646,24 +649,59 @@ function image(t){const dt=av?Math.min(.05,t-av):0;av=t;t0||(t0=t);
 function passe(n){const t=av||performance.now()/1e3;
  if(n===1||n===2&&!but){let d=(z-AVANT*1.7-2.7)%E;d=d<-E/2?d+E:d>E/2?d-E:d;vp=1.7+bo(d/AVANT,-.5,.8);
   const k=Math.ceil((1.7-(n>1?z:z-AVANT*vp-.15))/E),o=trous[(k%trous.length+trous.length)%trous.length];but={k,x:o[3]*(k&1?-1:1)/K,y:o[4]/K}}
- if(n===2){tg=t;const a=z+but.k*E-CREUX,u=vz/a;Object.assign(but,{z,a,u,v:(Math.log(a/.055)-u*ZOOM)/ZOOM**2})}
- n===3&&(tr=t);n===4&&(tg||(tg=t-2),q0=q,to=t);etape=n}
-function chauffe(){const g=[W,H,pas,etape,t0,tg,tr,to,q,q0,av,z,vz,vp,but,rouli,cap,vcap],d=av;W=30;H=19;pas=2/30;muet=1;let e=0;
- for(let s=.1;s<3.6+ZOOM;s+=.1){[.3,.6,.8+ZOOM,.9+ZOOM+TOURNE].forEach((v,i)=>{e===i&&s>v&&passe(++e)});image(d+s)}
- [W,H,pas,etape,t0,tg,tr,to,q,q0,av,z,vz,vp,but,rouli,cap,vcap]=g;muet=0}
-let chaud=0;const montre=t=>{image(t);chaud||(chaud=1,chauffe())};
-return{peinture,pose(c){toile=c;ctx=c.getContext("2d")},taille,image:montre,etape:passe}}
-let etape=0,dire=null,ouvrier=null;
+ if(n===2){tg=t;const a=Math.max(.3,z+but.k*E-CREUX),u=vz/a;Object.assign(but,{z,a,u,v:(Math.log(a/.055)-u*ZOOM)/ZOOM**2})}
+ n===3&&(tr=t,bs=1.4+VITE*TOURNE);n===4&&(tg||(tg=t-2),q0=q,b0=bs<5?bs:1.4,to=performance.now()/1e3);etape=n}
+function chauffe(){const g=[W,H,pas,etape,t0,tg,tr,to,q,q0,av,z,vz,vp,but,rouli,cap,vcap,bs,b0,ts],d=av;W=30;H=19;pas=2/30;muet=1;let e=0;
+ for(let s=.1;s<3.6+ZOOM;s+=.1){[.3,.6,.8+ZOOM,.9+ZOOM+TOURNE].forEach((v,i)=>{e===i&&s>v&&passe(++e)});etape>3&&(ts+=.1);image(d+s)}
+ [W,H,pas,etape,t0,tg,tr,to,q,q0,av,z,vz,vp,but,rouli,cap,vcap,bs,b0,ts]=g;muet=0}
+let chaud=0,ici=1,vrai=0;const montre=t=>{ici+=vrai?bo(t-vrai,0,.05):0;vrai=t;etape>3&&(ts=Math.max(0,t-to));image(ici);chaud||(chaud=1,chauffe())};
+return{peinture,pose(c){toile=c;ctx=c.getContext("2d")},taille,image:montre,fixe(){t0=-9;image(1)},ecoute(f){dit=n=>{muet||f(n)}},etape:passe}}
+const nuageBarre=toile=>{
+const g=toile.getContext("2d"),petit=document.createElement("canvas"),q=petit.getContext("2d");
+let u=5,L=0,H=0,d=1,forme=[],vu=[],R=null,I=null,avant=0,cle="";
+const LARG=92,HAUT=22,SOL=19.4,
+ bouf=[[51,9.4,7.8],[41,10.4,7],[23,10.8,6.9],[69,10.6,6.9],[60.5,11.8,6.3],[32,13,5.8],[14,13,5.6],[78,13.4,5.4],
+  [7.4,16,4.4],[84.6,16,4.4],[17,16.4,5.2],[27,17,5],[37,16.6,5.4],[47,17,5.6],[57,16.6,5.4],[66,17,5.2],[75,16.6,5]],
+ T=[[255,255,255],[229,236,247],[194,211,235],[147,179,220]],
+ B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+return{
+ taille(w){const l=w<520?Math.min(w-32,336):460;d=Math.min(3,window.devicePixelRatio||1);u=Math.max(1,Math.floor(l/LARG*d))/d;
+  L=LARG*u;H=HAUT*u;
+  toile.width=Math.round(L*d);toile.height=Math.round(H*d);toile.style.width=L+"px";toile.style.height=H+"px";petit.width=LARG;petit.height=HAUT;R=q.createImageData(LARG,HAUT);I=new Uint32Array(R.data.buffer);cle=""},
+ dessine(part,t,texte){
+  if(!L)return;const dt=Math.min(.1,t-avant);avant=t;
+  const k=bouf.map((e,i)=>{const but=Math.min(1,Math.max(0,(part*(LARG+9)-e[0]+e[2]*.3)/9));vu[i]=vu[i]||0;vu[i]+=(but-vu[i])*(1-Math.exp(-9*dt));if(Math.abs(but-vu[i])<.004)vu[i]=but;return vu[i]});
+  const pouls=t*6|0,c=k.map(e=>e*250|0).join()+pouls+texte;if(c===cle)return;cle=c;
+  const plein=new Uint8Array(LARG*HAUT),bord=new Uint8Array(LARG*HAUT);
+  for(let y=0,n=0;y<HAUT;y++)for(let x=0;x<LARG;x++,n++){
+   const X=x+.5,Y=y+.5,sol=SOL-(x<7||x>LARG-8?1:0)-((x>>2)%5===3?1:0);let ton=-1;if(Y<sol)for(let i=0;i<bouf.length;i++){
+    const[a,b,r]=bouf[i],z=k[i];if((X-a)**2+(Y-b)**2<r*r)bord[n]=1;if(z<.03)continue;
+    const s=r*(.3+.7*z)*(1+.14*Math.sin(Math.PI*z)),m=(X-a)/s,o=(Y-b-(1-z)*(SOL-b)*.7)/s,D=m*m+o*o;if(D>=1)continue;
+    const v=-.8*o-.42*m+.2*Math.sqrt(1-D)-.035*Math.max(0,Y-13)+.1*((B[(y&3)*4+(x&3)]+.5)/16-.5);ton=v>.1?0:v>-.42?1:v>-.86?2:3;
+   }
+   plein[n]=ton<0?0:1;I[n]=ton<0?0:(255<<24|T[ton][2]<<16|T[ton][1]<<8|T[ton][0])>>>0}
+  q.putImageData(R,0,0);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,toile.width,toile.height);g.setTransform(d,0,0,d,0,0);g.imageSmoothingEnabled=!1;
+  const ou=(x,y)=>x>=0&&y>=0&&x<LARG&&y<HAUT&&(bord[y*LARG+x]||plein[y*LARG+x]);
+  for(let y=0;y<HAUT;y++)for(let x=0;x<LARG;x++){if(ou(x,y)){g.fillStyle="rgb(9 40 138 / .82)";g.fillRect(x*u,y*u,u,u)}
+   else if(ou(x-1,y)||ou(x+1,y)||ou(x,y-1)||ou(x,y+1)){g.fillStyle="rgb(8 24 92 / .9)";g.fillRect(x*u,y*u,u,u)}}
+  g.font=`800 ${2*u}px "JetBrains Mono", ui-monospace, monospace`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="#9cc4f4";
+  for(let y=0;y<HAUT-1;y+=2)for(let x=0;x<LARG-1;x+=2){if(!ou(x,y)||!ou(x+1,y+1)||plein[y*LARG+x])continue;const r=!ou(x-2,y)||!ou(x+3,y)||!ou(x,y-2),h=(x*13+y*29+(pouls>>1)*((x*y)%5===0))%7;
+   if(!r&&y>12&&y<18&&x>16&&x<LARG-17)continue;g.globalAlpha=r?.95:.5;g.fillText(r?":+=:-+:"[h]:".·:. ·."[h],(x+1)*u,(y+1)*u)}
+  g.globalAlpha=1;g.drawImage(petit,0,0,L,H);
+  g.font=`800 ${Math.max(10,Math.round(u*2.45))}px "JetBrains Mono", ui-monospace, monospace`;const y=15.4*u;
+  for(const f of[0,1]){g.save();g.beginPath();for(let n=0;n<plein.length;n++)plein[n]===f&&g.rect(n%LARG*u,(n/LARG|0)*u,u,u);g.clip();g.fillStyle=f?"#0b1f6b":"#f3f8ff";g.fillText(texte,L/2,y);g.restore()}
+ }}};
+let etape=0,dire=null,ouvrier=null;const annonce={};
 const taille=()=>{const w=innerWidth,h=innerHeight,c=w<700?6:w<1700?9:12;toile.style.width=Math.ceil(w/c)*c+"px";toile.style.height=Math.ceil(h/c)*c+"px";dire&&dire("taille",[w,h])},
- ici=()=>{const m=chute();m.pose(toile);m.taille(innerWidth,innerHeight);dire=(n,v)=>"taille"===n?(m.taille(...v),reduit&&m.image(9)):m[n](v);taille();
+ ici=()=>{const m=chute();m.ecoute(k=>{annonce[k]=1});m.pose(toile);m.taille(innerWidth,innerHeight);dire=(n,v)=>"taille"===n?(m.taille(...v),reduit&&m.fixe()):m[n](v);taille();
   if(reduit)return;etape&&m.etape(etape);let cout=0,fin=0;requestAnimationFrame(function f(){if(etape>4)return;const t=performance.now();
    if(etape>1||t-fin>3*cout){m.image(t/1e3);fin=performance.now();cout+=(fin-t-cout)*.3}requestAnimationFrame(f)})};
 try{if(reduit||!toile.transferControlToOffscreen)throw 0;
- ouvrier=new Worker(URL.createObjectURL(new Blob([`"use strict";${chute};const m=chute(),suite=self.requestAnimationFrame?f=>requestAnimationFrame(f):f=>setTimeout(f,16);let go=0,cout=0,n=0;
+ ouvrier=new Worker(URL.createObjectURL(new Blob([`"use strict";${chute};const m=chute(),suite=self.requestAnimationFrame?f=>requestAnimationFrame(f):f=>setTimeout(f,16);let go=0,cout=0,n=0,dits={};m.ecoute(k=>{dits[k]||(dits[k]=1,postMessage(k))});
 const f=()=>{const t=performance.now();if(cout<9||n++&1){m.image(t/1e3);cout+=(performance.now()-t-cout)*.2}suite(f)};
 onmessage=({data:[k,v]})=>{"toile"===k?m.pose(v):m[k](...[].concat(v));"taille"===k&&!go&&(go=1,f())};if(!new OffscreenCanvas(1,1).getContext("2d"))throw 0;postMessage(1)`],{type:"text/javascript"})));
  const secours=()=>{dire||(ouvrier.terminate(),ouvrier=null,ici())};
- ouvrier.onmessage=()=>{if(dire||etape>4)return;const c=toile.transferControlToOffscreen();ouvrier.postMessage(["toile",c],[c]);dire=(n,v)=>ouvrier.postMessage([n,v],"peinture"===n?[v]:[]);taille();etape&&dire("etape",etape)};
+ ouvrier.onmessage=({data:k})=>{if(1!==k)return void(annonce[k]=1);if(dire||etape>4)return;const c=toile.transferControlToOffscreen();ouvrier.postMessage(["toile",c],[c]);dire=(n,v)=>ouvrier.postMessage([n,v],"peinture"===n?[v]:[]);taille();etape&&dire("etape",etape)};
  ouvrier.onerror=secours;setTimeout(secours,1200)}catch(e){ouvrier=null;ici()}
 let peint=!1;const peindre=()=>{const e=document.querySelector(".ch-pres"),u=e&&/url\("(data:[^"]+)"\)/.exec(getComputedStyle(e).backgroundImage);if(!u||!dire)return;peint=!0;
  const i=new Image;i.src=u[1];i.decode().then(()=>createImageBitmap(i)).then(b=>{etape<4&&dire("peinture",b)}).catch(()=>{})};
@@ -676,15 +714,17 @@ let pause=0;const calme=n=>{window.PJ_TOMBE=1;clearTimeout(pause);pause=setTimeo
  glisse=e=>{e.preventDefault();vite()},
  touche=e=>{vite();[" ","PageDown","PageUp","ArrowDown","ArrowUp","Home","End"].includes(e.key)&&e.preventDefault()};
 addEventListener("wheel",glisse,{passive:!1});addEventListener("touchmove",glisse,{passive:!1});addEventListener("keydown",touche);boite.addEventListener("pointerdown",vite);addEventListener("resize",taille);
+const nuage=nuageBarre(boite.querySelector(".charge-nuage")),large=()=>nuage.taille(innerWidth);large();addEventListener("resize",large);
 requestAnimationFrame(function f(){const t=heure(),dt=Math.min(.1,t-avant),e=t-t1;avant=t;peint||reduit||peindre();0===etape&&(part+=(Math.min(.95,(pas+1)/8)-part)*(1-Math.exp(-5*dt)));
  if(0===etape&&(pret&&t>(reduit?.3:.9)||t>5)){passe(1);part=1;mobile&&(boite.classList.add("pc-on"),etat.textContent="Meilleure expérience sur PC")}
  else if(1===etape&&e>(reduit||t>4?.7:1))plonge();
- else if(2===etape&&window.PJ_VOILE&&e>1.56)window.PJ_VOILE=0;
- else if(2===etape&&(reduit||e>1.66)&&(window.PJ_VU>3||!racine.classList.contains("gl")||e>4.8))passe(3);
- else if(3===etape&&(reduit||e>.8)){passe(4);pret&&calme(2500);dispatchEvent(new CustomEvent("pj-descente",{detail:{dur:2.4,haut:2.1}}))}
- else if(4===etape&&e>(reduit?.45:1.35)){passe(5);ouvrier&&ouvrier.terminate();removeEventListener("wheel",glisse);removeEventListener("touchmove",glisse);removeEventListener("keydown",touche);removeEventListener("resize",taille);
+ else if(2===etape&&window.PJ_VOILE&&(annonce.blanc||e>4))window.PJ_VOILE=0;
+ else if(2===etape&&(reduit||annonce.blanc||e>4)&&(window.PJ_VU>3||!racine.classList.contains("gl")||e>6))passe(3);
+ else if(3===etape&&(reduit||annonce.droit||e>2)){passe(4);pret&&calme(2500);dispatchEvent(new CustomEvent("pj-descente",{detail:{dur:2.4,haut:2.1}}))}
+ else if(4===etape&&e>(reduit?.45:1.35)){passe(5);ouvrier&&ouvrier.terminate();removeEventListener("wheel",glisse);removeEventListener("touchmove",glisse);removeEventListener("keydown",touche);removeEventListener("resize",taille);removeEventListener("resize",large);
   boite.remove();racine.classList.remove("en-charge");window.PJ_INTRO=0;dispatchEvent(new Event("pj-entree"));return}
- const x=Math.round(100*part);if(x!==vu){vu=x;const n=Math.round(16*part);barre.textContent="["+"#".repeat(n)+".".repeat(16-n)+"] "+x+" %"}
+ const x=Math.round(100*part);if(x!==vu){vu=x;barre.textContent=x+" %"}
+ if(etape<2||e<.5)nuage.dessine(part,t,"TRAVERSÉE DU GRAND NUAGE "+(x+" %").padStart(6))
  requestAnimationFrame(f)})})();</script>
 
 <canvas id="monde" aria-hidden="true"></canvas>
