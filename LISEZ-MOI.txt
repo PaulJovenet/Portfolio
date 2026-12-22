@@ -6,7 +6,8 @@ Nouveautés :
   vent et restent stables au défilement. Les zones peu denses sont en caractères ASCII.
   Un seul style : le bouton « Nuages » est retiré.
 - Dauphin : la mer se voit en bas de l'écran dès la fin du ciel, et il plonge dedans sans ralentir.
-- Nom : ses pixels suivent sa taille, il reste net sur téléphone et écran étroit.
+- Nom : ses pixels suivent sa taille, il reste net sur téléphone et écran étroit. Les contours tramés sont de
+  retour, dessinés aux vrais pixels de l'écran.
 - Reflet du nom : il suit le défilement avec la mer, comme dans un miroir.
 - Dauphin : il remonte d'un seul saut, et le défilement reste libre pendant la plongée et la remontée.
 - Raie manta : en 3D. Elle découvre les cadres des jeux Roblox en passant devant, revient d'en bas à droite,
@@ -15,19 +16,30 @@ Nouveautés :
 - Partie Roblox : deux fois moins de défilement pour en sortir, et plus de blocage à la remontée.
 - Murène : elle attrape aussi quand on défile vite et sur téléphone. Si le curseur est trop loin,
   un mérou corail (son vrai partenaire de chasse) le percute et l'envoie vers elle.
-- Grotte de la murène : toujours au format 16:9, quel que soit l'écran.
-- Chargement : les effets 3D sont préparés pendant l'écran de chargement
-  (« Préparation des effets 3D 1/3, 2/3, 3/3 »), une seule fois chacun,
-  et le code des effets a été allégé (décor, pièce 3D, composition).
-  Plus de lag à la plongée du dauphin ni aux fonds.
-- Qualité d'affichage qui s'adapte en une demi-seconde.
+  Elle vit maintenant dans un espace à elle, sous le cadre d'Épopée des Pierres : on peut lire la description tranquille.
+- Grotte de la murène : repeinte en aplats calmes, sans caractères ronds, avec un coquillage dont les deux moitiés
+  tiennent à la même charnière. Toujours au format 16:9, quel que soit l'écran.
+- Chargement : à chaque visite, une petite intro d'environ 6 secondes. La caméra tombe à travers des couches de nuages, glisse
+  doucement vers un des nuages déjà visibles et s'en approche jusqu'à ne plus voir que lui. Elle se redresse à l'intérieur,
+  en ressort par le dessous et tombe à la verticale jusqu'en haut de la page. Le petit PC et « Meilleure expérience sur PC »
+  n'apparaissent que sur téléphone et tablette. Un clic, une touche ou la molette passe à la suite après la première seconde.
+  L'intro est dessinée à part, pour ne pas ralentir le chargement qui se fait dessous : le ciel, puis la mer, la grotte et
+  la pièce secrète (en pause pendant la chute). Pour voir les temps sur ta machine : ajoute ?chrono à la fin de l'adresse.
+- Netteté : l'image est calculée aux vrais pixels de l'écran, sur ordinateur comme sur téléphone. Quand la machine
+  peine, le site allège d'abord le flou derrière les cartes et le rythme des nuages.
+- Animaux en 3D : dauphins, baleines, baudroies (en version simple), sardines, mérou corail et murène, avec le même
+  moteur. Le mérou géant garde son dessin d'origine.
+- Polices dans le site (plus d'appel à Google Fonts).
 - Flèche « On fait le tour → » dans le bon sens.
-- Son : au-dessus de l'eau, on n'entend plus que le vent (les cordes sont retirées).
+- Son : au-dessus de l'eau, on n'entend plus que le vent (les cordes sont retirées), un peu moins fort.
 
 Fichiers modifiés ou ajoutés depuis ta version précédente sur GitHub :
   - index.html
   - main.js
-  - nuages.js (NOUVEAU, indispensable pour voir les nuages)
+  - assets/nuages-pres.webp et assets/nuages-loin.webp (NOUVEAUX, les nuages)
+  - assets/jetbrains-mono.woff2 (NOUVEAU)
+  - assets/archivo.woff2 (remplacé, plus léger)
+  - nuages.js (ne sert plus que si tu ouvres le site depuis ton ordinateur, sans serveur)
   - content.js
   - son.js
   - assets/son/CREDITS.txt
